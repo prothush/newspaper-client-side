@@ -15,8 +15,8 @@ const tagOptions = [
 ];
 
 const AddArticle = () => {
-  const { register, handleSubmit, control, reset } = useForm();
-  const {axiosSecure} = useAxiosSecure();
+    const {axiosSecure} = useAxiosSecure();
+    const { register, handleSubmit, control, reset } = useForm();
 
   // Fetch publishers using TanStack Query + axiosSecure
   const { data: publishers = [], isLoading, isError } = useQuery({
@@ -26,7 +26,6 @@ const AddArticle = () => {
       return res.data;
     }
   });
-  console.log(publishers)
 
   const onSubmit = async (data) => {
     try {
@@ -34,7 +33,7 @@ const AddArticle = () => {
       formData.append('image', data.image[0]);
 
       // Upload image using secure axios
-      const imgRes = await axiosSecure.post('/api/upload-image', formData, {
+      const imgRes = await axiosSecure.post(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_Image_Key}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
       const imageUrl = imgRes.data.url;
@@ -45,12 +44,12 @@ const AddArticle = () => {
         publisher: data.publisher,
         tags: data.tags.map(tag => tag.value),
         description: data.description,
-        status: 'pending', // default status
+        status: 'pending',
         createdAt: new Date()
       };
 
       // Submit article
-      await axiosSecure.post('/api/articles', articleData);
+      await axiosSecure.post('/articles', articleData);
       Swal.fire('Success', 'Article submitted for review.', 'success');
       reset();
 
