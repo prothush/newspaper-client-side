@@ -8,6 +8,9 @@ import AuthLayout from "../layouts/AuthLayout";
 import Login from "../pages/Authentication/Login/Login";
 import Register from "../pages/Authentication/Register/Register";
 import DashboardLayout from "../layouts/DashboardLayout";
+import AddPublishers from "../pages/Dashboard/AddPublishers";
+import AllArticles from "../pages/Dashboard/AllArticles";
+import AllUsers from "../pages/Dashboard/AllUsers";
 
 export const router = createBrowserRouter([
   {
@@ -45,7 +48,16 @@ export const router = createBrowserRouter([
     Component: DashboardLayout,
     children: [
       {
-        
+        path: "add-publisher",
+        Component: AddPublishers
+      },
+      {
+        path: "all-articles",
+        Component: AllArticles
+      },
+      {
+        path: "all-users",
+        Component: AllUsers
       }
     ]
   }

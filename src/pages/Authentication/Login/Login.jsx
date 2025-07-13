@@ -3,19 +3,24 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../../../Contexts/AuthContext/AuthProvider";
 import { use } from "react";
+import { toast } from "react-toastify";
 
 const Login = () => {
-    const { } = use(AuthContext);
+    const { signIn } = use(AuthContext);
     const { register, handleSubmit } = useForm();
     const navigate = useNavigate();
 
     const onSubmit = async (data) => {
-        try {
-            await login(data.email, data.password);
-            navigate("/");
-        } catch (err) {
-            alert("Login failed: " + err.message);
-        }
+
+        await signIn(data.email, data.password)
+            .then(res => {
+                toast.success("Login successful!");
+                navigate("/");
+            })
+            .catch(error=>{
+                toast.error(error.message);
+            })
+
     };
 
     const handleGoogle = async () => {

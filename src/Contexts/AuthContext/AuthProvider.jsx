@@ -17,7 +17,7 @@ const AuthProvider = ({ children }) => {
     }
 
 
-    const signIn = () => {
+    const signIn = (email, password) => {
         setLoading(true)
         return signInWithEmailAndPassword(auth, email, password)
     }
@@ -48,7 +48,9 @@ const AuthProvider = ({ children }) => {
     const authInfo = {
         createUser,
         signIn,
-        signInGoogle
+        signInGoogle,
+        loading,
+        user
 
     }
     return (

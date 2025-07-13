@@ -22,7 +22,6 @@ const Register = () => {
         last_login_at: new Date().toISOString()
       }
       const res= axiosSecure.post(`/users`, userInfo)
-      console.log("After success send to db", res.data)
       toast.success("Registration successful!");
       navigate("/");
     })
