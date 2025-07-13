@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { use } from 'react';
 import { NavLink } from 'react-router';
+import { AuthContext } from '../../Contexts/AuthContext/AuthProvider';
 
 const links = (
     <>
         <li><NavLink>Home</NavLink></li>
-        <li><NavLink>Add Articles</NavLink></li>
+        <li><NavLink to="/addArticle">Add Articles</NavLink></li>
         <li><NavLink>All Articles</NavLink></li>
         <li><NavLink>Subscription</NavLink></li>
         <li><NavLink>My Articles</NavLink></li>
@@ -14,6 +15,9 @@ const links = (
     )
 
 const Navbar = () => {
+
+  const {name} = use(AuthContext)
+  console.log(name)
 
 
     return (
@@ -26,14 +30,8 @@ const Navbar = () => {
       <ul
         tabIndex={0}
         className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li><a>Item 1</a></li>
-        <li>
-          <a>Parent</a>
-          <ul className="p-2">
-            {links}
-          </ul>
-        </li>
-        <li><a>Item 3</a></li>
+        {links}
+        
       </ul>
     </div>
     <a className="btn btn-ghost text-xl">The National Times</a>
