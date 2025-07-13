@@ -1,5 +1,6 @@
 import React, { use } from 'react';
 import { NavLink } from 'react-router';
+import { AuthContext } from '../../Contexts/AuthContext/AuthProvider';
 
 
 const links = (
@@ -16,7 +17,8 @@ const links = (
     )
 
 const Navbar = () => {
-
+  
+  const {user}= use(AuthContext)
 
     return (
         <div className="navbar bg-base-100 shadow-sm">
@@ -39,9 +41,30 @@ const Navbar = () => {
       {links}
     </ul>
   </div>
-  <div className="navbar-end">
-    <a className="btn">Button</a>
-  </div>
+  <div className="navbar-end space-x-3">
+        {!user ? (
+          <>
+            <NavLink to="/login" className="btn btn-outline btn-sm">Login</NavLink>
+            <NavLink to="/register" className="btn btn-primary btn-sm text-white">Register</NavLink>
+          </>
+        ) : (
+          <>
+            <NavLink to="/profile">
+              <img
+                src={user.photoURL}
+                alt="Profile"
+                className="w-10 h-10 rounded-full border hover:opacity-80 transition"
+              />
+            </NavLink>
+            <button
+              
+              className="btn btn-error btn-sm text-white"
+            >
+              Logout
+            </button>
+          </>
+        )}
+      </div>
 </div>
     );
 };
