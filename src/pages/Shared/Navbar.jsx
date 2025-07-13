@@ -1,6 +1,7 @@
 import React, { use } from 'react';
-import { NavLink } from 'react-router';
+import { NavLink, useNavigate } from 'react-router';
 import { AuthContext } from '../../Contexts/AuthContext/AuthProvider';
+import { toast } from 'react-toastify';
 
 
 const links = (
@@ -18,7 +19,21 @@ const links = (
 
 const Navbar = () => {
   
-  const {user}= use(AuthContext)
+  const {user, logOut}= use(AuthContext)
+  const navigate= useNavigate()
+
+
+  const handleLogout =()=>{
+    logOut()
+    .then(()=>{
+      toast.success("User logged out!");
+      navigate("/login")      
+    })
+    .catch(error=>{
+      toast.error(error);
+    })
+  }
+
 
     return (
         <div className="navbar bg-base-100 shadow-sm">
@@ -57,7 +72,7 @@ const Navbar = () => {
               />
             </NavLink>
             <button
-              
+            onClick={handleLogout}              
               className="btn btn-error btn-sm text-white"
             >
               Logout
