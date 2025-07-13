@@ -1,6 +1,6 @@
 // src/pages/Login.jsx
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../../Contexts/AuthContext/AuthProvider";
 import { use } from "react";
 import { toast } from "react-toastify";
@@ -9,13 +9,15 @@ const Login = () => {
     const { signIn } = use(AuthContext);
     const { register, handleSubmit } = useForm();
     const navigate = useNavigate();
+    const location= useLocation()
+    const from= location.state?.pathname || "/"
 
     const onSubmit = async (data) => {
 
         await signIn(data.email, data.password)
             .then(res => {
                 toast.success("Login successful!");
-                navigate("/");
+                navigate(from);
             })
             .catch(error=>{
                 toast.error(error.message);
@@ -33,7 +35,7 @@ const Login = () => {
     };
 
     return (
-        <div className="max-w-md mx-auto mt-10 p-6 bg-base-200 rounded-lg shadow-lg">
+        <div className="max-w-md mx-auto my-10 p-6 bg-base-200 rounded-lg shadow-lg">
             <h2 className="text-2xl font-bold mb-4">Login</h2>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <input {...register("email")} type="email" placeholder="Email" className="input input-bordered w-full" />

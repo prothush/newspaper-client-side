@@ -11,6 +11,7 @@ import DashboardLayout from "../layouts/DashboardLayout";
 import AddPublishers from "../pages/Dashboard/AddPublishers";
 import AllArticles from "../pages/Dashboard/AllArticles";
 import AllUsers from "../pages/Dashboard/AllUsers";
+import PrivateRoute from "../routes/PrivateRoute";
 
 export const router = createBrowserRouter([
   {
@@ -23,7 +24,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "addArticle",
-        Component: AddArticle
+        element: <PrivateRoute> <AddArticle></AddArticle> </PrivateRoute>,
       }
     ]
   },
@@ -45,7 +46,7 @@ export const router = createBrowserRouter([
   },
   {
     path: "dashboard",
-    Component: DashboardLayout,
+    element: <PrivateRoute> <DashboardLayout></DashboardLayout> </PrivateRoute>,
     children: [
       {
         path: "add-publisher",

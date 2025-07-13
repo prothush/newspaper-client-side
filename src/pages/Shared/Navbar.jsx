@@ -10,7 +10,7 @@ const links = (
         <li><NavLink to="/addArticle">Add Articles</NavLink></li>
         <li><NavLink>All Articles</NavLink></li>
         <li><NavLink>Subscription</NavLink></li>
-        <li><NavLink>Dashboard</NavLink></li>
+        <li><NavLink to="/dashboard">Dashboard</NavLink></li>
         <li><NavLink>My Articles</NavLink></li>
         <li><NavLink>Premium Articles</NavLink></li>
 
