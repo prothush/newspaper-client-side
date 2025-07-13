@@ -1,6 +1,6 @@
 import React, { use } from 'react';
 import { NavLink } from 'react-router';
-import { AuthContext } from '../../Contexts/AuthContext/AuthProvider';
+
 
 const links = (
     <>
@@ -8,6 +8,7 @@ const links = (
         <li><NavLink to="/addArticle">Add Articles</NavLink></li>
         <li><NavLink>All Articles</NavLink></li>
         <li><NavLink>Subscription</NavLink></li>
+        <li><NavLink>Dashboard</NavLink></li>
         <li><NavLink>My Articles</NavLink></li>
         <li><NavLink>Premium Articles</NavLink></li>
 
@@ -15,9 +16,6 @@ const links = (
     )
 
 const Navbar = () => {
-
-  const {name} = use(AuthContext)
-  console.log(name)
 
 
     return (
