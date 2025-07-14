@@ -15,6 +15,7 @@ import PrivateRoute from "../routes/PrivateRoute";
 import ForbiddenAccess from "../pages/Forbidden/ForbiddenAccess";
 import AdminRoute from "../routes/AdminRoute";
 import Articles from "../pages/Articles/Articles";
+import MyArticles from "../pages/MyArticles/MyArticles";
 
 export const router = createBrowserRouter([
   {
@@ -32,6 +33,10 @@ export const router = createBrowserRouter([
       {
         path: "addArticle",
         element: <PrivateRoute> <AddArticle></AddArticle> </PrivateRoute>,
+      },
+      {
+        path: "my-articles",
+        element: <PrivateRoute><MyArticles></MyArticles></PrivateRoute>
       },
       {
         path: "articles",
