@@ -40,7 +40,7 @@ const AddArticle = () => {
       });
       const imageUrl = imgRes.data.data.url;
       const articleData = {
-        author_name: user.name,
+        author_name: user.displayName,
         author_email: user.email,
         author_photo: user.photoURL,
         title: data.title,
@@ -65,7 +65,7 @@ const AddArticle = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto p-6 bg-base-200 rounded-xl shadow-xl">
+    <div className="max-w-3xl mx-auto p-6 bg-base-200 rounded-xl shadow-xl my-10">
       <h2 className="text-2xl font-bold mb-4">Add New Article</h2>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">

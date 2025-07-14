@@ -51,9 +51,10 @@ const Register = () => {
           displayName: data.name,
           photoURL: imageURL
         }
+
         updateUserProfile(userData)
         .then(()=>{
-
+          
         })
         .catch(error=>{
 

@@ -44,7 +44,7 @@ const MyArticles = () => {
   };
 
   return (
-    <div className="p-4">
+    <div className="p-4 min-h-screen">
       <h2 className="text-xl font-bold mb-4">My Articles</h2>
 
       <div className="overflow-x-auto">
