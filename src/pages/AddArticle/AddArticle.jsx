@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { use } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import Select from 'react-select';
 import Swal from 'sweetalert2';
 import { useQuery } from '@tanstack/react-query';
 import useAxiosSecure from '../../hooks/useAxiosSecure';
+import { AuthContext } from '../../Contexts/AuthContext/AuthProvider';
 
 
 const tagOptions = [
@@ -16,6 +17,7 @@ const tagOptions = [
 
 const AddArticle = () => {
     const {axiosSecure} = useAxiosSecure();
+    const {user}= use(AuthContext)
     const { register, handleSubmit, control, reset } = useForm();
 
   // Fetch publishers using TanStack Query + axiosSecure
@@ -39,13 +41,17 @@ const AddArticle = () => {
       const imageUrl = imgRes.data.url;
 
       const articleData = {
+        author_name: user.name,
+        author_email: user.email,
+        author_photo: user.photoURL,
         title: data.title,
         image: imageUrl,
         publisher: data.publisher,
         tags: data.tags.map(tag => tag.value),
         description: data.description,
         status: 'pending',
-        createdAt: new Date()
+        isPremium: false,
+        createdAt: new Date().toISOString()
       };
 
       // Submit article

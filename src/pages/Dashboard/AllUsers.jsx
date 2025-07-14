@@ -15,7 +15,7 @@ const AllUsers = () => {
     }
   });
 
-  console.log (users)
+
 
   // ✅ Mutation: Make Admin
   const { mutate: makeAdmin, isPending } = useMutation({

@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { AuthContext } from "../../Contexts/AuthContext/AuthProvider";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 
-const AllArticles = () => {
+const Articles = () => {
   const {axiosSecure} = useAxiosSecure();
   const { user } = AuthContext(); 
   const [search, setSearch] = useState("");
@@ -116,4 +116,4 @@ const AllArticles = () => {
   );
 };
 
-export default AllArticles;
+export default Articles;

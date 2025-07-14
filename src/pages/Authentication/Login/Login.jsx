@@ -7,12 +7,12 @@ import { toast } from "react-toastify";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
 
 const Login = () => {
-    const { signIn,  signInGoogle } = use(AuthContext);
+    const { signIn, signInGoogle } = use(AuthContext);
     const { register, handleSubmit } = useForm();
     const navigate = useNavigate();
-    const location= useLocation()
-    const {axiosSecure}= useAxiosSecure()
-    const from= location.state?.from || "/"
+    const location = useLocation()
+    const { axiosSecure } = useAxiosSecure()
+    const from = location.state?.from || "/"
 
     const onSubmit = async (data) => {
 
@@ -21,7 +21,7 @@ const Login = () => {
                 toast.success("Login successful!");
                 navigate(from);
             })
-            .catch(error=>{
+            .catch(error => {
                 toast.error(error.message);
             })
 
@@ -29,25 +29,27 @@ const Login = () => {
 
     const handleGoogle = async () => {
 
-            signInGoogle()
-            .then(async(result)=>{
-                const user= result.user
-                const userInfo={
+        signInGoogle()
+            .then(async (result) => {
+                const user = result.user
+                const userInfo = {
+                    name: user.displayName,
+                    profile_pic: user.photoURL,
                     email: user.email,
                     role: "user",
                     created_at: new Date().toISOString(),
                     last_log_in: new Date().toISOString()
                 }
 
-                const res= await axiosSecure.post("/users", userInfo)
+                const res = await axiosSecure.post("/users", userInfo)
                 console.log(res.data)
-                
+
                 toast.success("Login successful with google sign!")
                 navigate(from);
-                
+
             })
-            .catch(error=>{
-                                
+            .catch(error => {
+
             })
 
 
