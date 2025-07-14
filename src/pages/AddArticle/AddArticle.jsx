@@ -38,8 +38,7 @@ const AddArticle = () => {
       const imgRes = await axiosSecure.post(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_Image_Key}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
-      const imageUrl = imgRes.data.url;
-
+      const imageUrl = imgRes.data.data.url;
       const articleData = {
         author_name: user.name,
         author_email: user.email,
@@ -53,6 +52,7 @@ const AddArticle = () => {
         isPremium: false,
         createdAt: new Date().toISOString()
       };
+
 
       // Submit article
       await axiosSecure.post('/articles', articleData);

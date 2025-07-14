@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
+import Spinner from "../../components/Spinner";
 
 const AllUsers = () => {
   const {axiosSecure} = useAxiosSecure();
@@ -32,7 +33,11 @@ const AllUsers = () => {
     }
   });
 
-  if (isLoading) return <div className="text-center">Loading users...</div>;
+  if (isLoading){
+    return <div className="flex items-center justify-center h-screen">
+                <Spinner type="spinner" size="lg" color="primary" />
+            </div>
+}
 
   return (
     <div className="overflow-x-auto mt-6">

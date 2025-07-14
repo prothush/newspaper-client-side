@@ -14,6 +14,7 @@ import AllUsers from "../pages/Dashboard/AllUsers";
 import PrivateRoute from "../routes/PrivateRoute";
 import ForbiddenAccess from "../pages/Forbidden/ForbiddenAccess";
 import AdminRoute from "../routes/AdminRoute";
+import Articles from "../pages/Articles/Articles";
 
 export const router = createBrowserRouter([
   {
@@ -31,6 +32,10 @@ export const router = createBrowserRouter([
       {
         path: "addArticle",
         element: <PrivateRoute> <AddArticle></AddArticle> </PrivateRoute>,
+      },
+      {
+        path: "articles",
+        element: <Articles></Articles>
       }
     ]
   },
@@ -52,19 +57,19 @@ export const router = createBrowserRouter([
   },
   {
     path: "dashboard",
-    element: <PrivateRoute> <DashboardLayout></DashboardLayout> </PrivateRoute>,
+    element: <AdminRoute> <DashboardLayout></DashboardLayout> </AdminRoute>,
     children: [
       {
         path: "add-publisher",
-        element: <AdminRoute><AddPublishers></AddPublishers></AdminRoute>
+        element: <AddPublishers></AddPublishers>
       },
       {
         path: "all-articles",
-        element: <AdminRoute><AllArticles></AllArticles></AdminRoute>
+        element: <AllArticles></AllArticles>
       },
       {
         path: "all-users",
-        element: <AdminRoute><AllUsers></AllUsers></AdminRoute>
+        element: <AllUsers></AllUsers>
       }
     ]
   }

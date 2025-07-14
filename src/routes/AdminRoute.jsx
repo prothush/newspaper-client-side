@@ -11,7 +11,9 @@ const AdminRoute = ({children}) => {
 
 
     if(loading || roleLoading){
-        return <Spinner></Spinner>
+        return <div className="flex items-center justify-center h-screen">
+                <Spinner type="spinner" size="lg" color="primary" />
+            </div>
     }
 
     if(!user || role !== "admin"){
