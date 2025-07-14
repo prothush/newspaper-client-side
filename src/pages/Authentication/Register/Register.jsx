@@ -8,10 +8,11 @@ import axios from "axios";
 
 const Register = () => {
   const { createUser, updateUserProfile } = use(AuthContext)
-  const [ProfilePic, setProfilePic]= useState()
+
   const { axiosSecure } = useAxiosSecure()
   const { register, handleSubmit, formState: { errors } } = useForm();
   const navigate = useNavigate();
+  
   
 
   const onSubmit = async (data) => {
@@ -23,8 +24,10 @@ const Register = () => {
     const res = await axios.post(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_Image_Key}`, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
-    setProfilePic(res.data.data.url)
-    console.log(res)
+    
+    const imageURL= res.data.data.url;
+
+
 
 
 
@@ -33,6 +36,8 @@ const Register = () => {
       .then(result => {
 
         const userInfo = {
+          name: data.name,
+          profile_pic: imageURL,
           email: result.user.email,
           role: "user",
           created_at: new Date().toISOString(),
@@ -44,7 +49,7 @@ const Register = () => {
         
         const userData={
           displayName: data.name,
-          photoURL: ProfilePic
+          photoURL: imageURL
         }
         updateUserProfile(userData)
         .then(()=>{
@@ -67,6 +72,10 @@ const Register = () => {
     <div className="max-w-md mx-auto mt-10 p-6 bg-base-200 rounded-lg shadow-lg">
       <h2 className="text-2xl font-bold mb-4">Register</h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+
+        <input {...register("name", { required: true })} type="text" placeholder="Name" className="input input-bordered w-full" />
+        {errors.name?.type === 'required' && <p className="text-red-500">Name is required</p>}
+
         <input {...register("email", { required: true })} type="email" placeholder="Email" className="input input-bordered w-full" />
         {errors.email?.type === 'required' && <p className="text-red-500">Email is required</p>}
         <input type="password" className="input input-bordered w-full"
