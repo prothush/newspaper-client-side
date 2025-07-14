@@ -4,13 +4,15 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../../Contexts/AuthContext/AuthProvider";
 import { use } from "react";
 import { toast } from "react-toastify";
+import useAxiosSecure from "../../../hooks/useAxiosSecure";
 
 const Login = () => {
-    const { signIn } = use(AuthContext);
+    const { signIn,  signInGoogle } = use(AuthContext);
     const { register, handleSubmit } = useForm();
     const navigate = useNavigate();
     const location= useLocation()
-    const from= location.state?.pathname || "/"
+    const {axiosSecure}= useAxiosSecure()
+    const from= location.state?.from || "/"
 
     const onSubmit = async (data) => {
 
@@ -26,12 +28,29 @@ const Login = () => {
     };
 
     const handleGoogle = async () => {
-        try {
-            await googleLogin();
-            navigate("/");
-        } catch (err) {
-            alert("Google login failed: " + err.message);
-        }
+
+            signInGoogle()
+            .then(async(result)=>{
+                const user= result.user
+                const userInfo={
+                    email: user.email,
+                    role: "user",
+                    created_at: new Date().toISOString(),
+                    last_log_in: new Date().toISOString()
+                }
+
+                const res= await axiosSecure.post("/users", userInfo)
+                console.log(res.data)
+                
+                toast.success("Login successful with google sign!")
+                navigate(from);
+                
+            })
+            .catch(error=>{
+                                
+            })
+
+
     };
 
     return (
