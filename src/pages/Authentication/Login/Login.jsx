@@ -42,7 +42,6 @@ const Login = () => {
                 }
 
                 const res = await axiosSecure.post("/users", userInfo)
-                console.log(res.data)
 
                 toast.success("Login successful with google sign!")
                 navigate(from);

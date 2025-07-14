@@ -60,7 +60,6 @@ const AddArticle = () => {
       reset();
 
     } catch (error) {
-      console.error(error);
       Swal.fire('Error', 'Something went wrong!', 'error');
     }
   };

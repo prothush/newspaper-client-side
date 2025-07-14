@@ -15,12 +15,10 @@ const AllArticles = () => {
     queryKey: ["admin-articles"],
     queryFn: async () => {
       const res = await axiosSecure.get("/admin/articles");
-      console.log(res.data)
       return res.data;
       
     }
   });
-  console.log(articles)
 
   // ✅ Approve article
   const approveArticle = async (id) => {

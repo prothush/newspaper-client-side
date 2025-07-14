@@ -18,10 +18,9 @@ const links = (
     )
 
 const Navbar = () => {
-  
+
   const {user, logOut}= use(AuthContext)
   const navigate= useNavigate()
-
 
   const handleLogout =()=>{
     logOut()
