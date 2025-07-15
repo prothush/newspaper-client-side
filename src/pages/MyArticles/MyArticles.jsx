@@ -85,7 +85,7 @@ const MyArticles = () => {
 
                 <td className="flex gap-2 flex-wrap">
                   <Link to={`/articles/${article._id}`} className="btn btn-sm btn-info">Details</Link>
-                  <Link to={`/dashboard/update-article/${article._id}`} className="btn btn-sm btn-warning">Update</Link>
+                  <Link to={`/update-article/${article._id}`} className="btn btn-sm btn-warning">Update</Link>
                   <button onClick={() => handleDelete(article._id)} className="btn btn-sm btn-error">Delete</button>
                 </td>
               </tr>

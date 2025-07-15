@@ -9,7 +9,7 @@ const Navbar = () => {
 
   const { user, logOut } = use(AuthContext)
   const { role } = useUserRole()
-  console.log(role)
+
   const navigate = useNavigate()
 
   const handleLogout = () => {

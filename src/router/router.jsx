@@ -17,6 +17,7 @@ import AdminRoute from "../routes/AdminRoute";
 import Articles from "../pages/Articles/Articles";
 import MyArticles from "../pages/MyArticles/MyArticles";
 import ArticleDetails from "../pages/ArticleDetails/ArticleDetails";
+import UpdateArticle from "../pages/MyArticles/UpdateArticle";
 
 export const router = createBrowserRouter([
   {
@@ -44,8 +45,12 @@ export const router = createBrowserRouter([
         element: <Articles></Articles>
       },
       {
-        path:"/articles/:id",
+        path:"articles/:id",
         element: <PrivateRoute><ArticleDetails></ArticleDetails></PrivateRoute>
+      },
+      {
+        path: "update-article/:id",
+        element: <PrivateRoute><UpdateArticle></UpdateArticle></PrivateRoute>
       }
     ]
   },
