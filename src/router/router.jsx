@@ -19,6 +19,8 @@ import MyArticles from "../pages/MyArticles/MyArticles";
 import ArticleDetails from "../pages/ArticleDetails/ArticleDetails";
 import UpdateArticle from "../pages/MyArticles/UpdateArticle";
 import PremiumArticles from "../pages/PremiumArticles/PremiumArticles";
+import Subscription from "../pages/Subscription/Subscription";
+import PaymentPage from "../pages/PaymentPage/PaymentPage";
 
 export const router = createBrowserRouter([
   {
@@ -56,6 +58,14 @@ export const router = createBrowserRouter([
       {
         path: "premium-articles",
         element: <PrivateRoute><PremiumArticles></PremiumArticles></PrivateRoute>
+      },
+      {
+        path: "subscription",
+        element: <PrivateRoute><Subscription></Subscription></PrivateRoute>
+      },
+      {
+        path: "payment",
+        element: <PrivateRoute><PaymentPage></PaymentPage></PrivateRoute>
       }
     ]
   },

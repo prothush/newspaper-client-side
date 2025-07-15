@@ -29,7 +29,7 @@ const Navbar = () => {
       <li><NavLink>Home</NavLink></li>
       <li><NavLink to="/addArticle">Add Articles</NavLink></li>
       <li><NavLink to="/articles">All Articles</NavLink></li>
-      <li><NavLink>Subscription</NavLink></li>
+      <li><NavLink to="/subscription">Subscription</NavLink></li>
       {
         role === "admin" && <li><NavLink to="/dashboard">Dashboard</NavLink></li>
       }
