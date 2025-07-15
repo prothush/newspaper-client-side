@@ -15,7 +15,7 @@ const tagOptions = [
 
 const UpdateArticle = () => {
   const { id } = useParams();
-  const {axiosSecure} = useAxiosSecure();
+  const { axiosSecure } = useAxiosSecure();
   const navigate = useNavigate();
 
   const { data: article, isLoading } = useQuery({
@@ -42,7 +42,11 @@ const UpdateArticle = () => {
     }
   };
 
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading) {
+    return <div className="flex items-center justify-center h-screen">
+      <Spinner type="spinner" size="lg" color="primary" />
+    </div>
+  };
 
   return (
     <div className="max-w-xl mx-auto p-6 bg-base-200 rounded shadow">

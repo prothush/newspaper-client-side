@@ -34,7 +34,7 @@ const Navbar = () => {
         role === "admin" && <li><NavLink to="/dashboard">Dashboard</NavLink></li>
       }
       <li><NavLink to="my-articles">My Articles</NavLink></li>
-      <li><NavLink>Premium Articles</NavLink></li>
+      <li><NavLink to="premium-articles">Premium Articles</NavLink></li>
 
     </>
   )
