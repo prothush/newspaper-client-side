@@ -32,7 +32,7 @@ const AuthProvider = ({ children }) => {
     }
 
     const updateUserProfile = (updatedData) => {
-        setLoading(true)
+        // setLoading(true)
         return updateProfile(auth.currentUser, updatedData);
     }
 

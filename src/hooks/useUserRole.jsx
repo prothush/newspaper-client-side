@@ -1,24 +1,36 @@
-import React, { use } from 'react';
+import { use } from 'react';
 import { AuthContext } from '../Contexts/AuthContext/AuthProvider';
-import useAxiosSecure from './useAxiosSecure';
 import { useQuery } from '@tanstack/react-query';
+import useAxiosSecure from './useAxiosSecure';
 
 const useUserRole = () => {
+  const { user, loading } = use(AuthContext);
+  const {axiosSecure} = useAxiosSecure();
 
-    const {user, loading}= use(AuthContext)
-    const {axiosSecure}= useAxiosSecure()
+  const { data = {}, isLoading: roleLoading } = useQuery({
+    enabled: !!user?.email && !loading,
+    queryKey: ["userRole", user?.email],
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/users/role?email=${user.email}`);
+      const userData = res.data;
 
-    const {data: role="", isLoading: roleLoading} = useQuery({
-        enabled: !!user?.email && !loading,
-        queryKey: ["userRole", user?.email],
-        queryFn: async()=>{
-            const res= await axiosSecure.get(`/users/role?email=${user.email}`)
-            return res.data?.role || "user"
-        }
-    })
+      // Check premium status
+      const now = new Date();
+      const premiumTaken = userData?.premiumTaken;
+      const isPremium = premiumTaken && new Date(premiumTaken) > now;
 
+      return {
+        role: userData.role || "user",
+        isPremium,
+      };
+    },
+  });
 
-    return {role, roleLoading}
+  return {
+    role: data.role || "user",
+    isPremium: data.isPremium || false,
+    roleLoading,
+  };
 };
 
 export default useUserRole;
