@@ -54,8 +54,9 @@ const Plans = () => {
     }
   ];
 
-  const handlePlan = (value, price)=>{
+  const handlePlan = (value, price, duration)=>{
         const planData= {
+            label: duration,            
             value: value,
             price: price
         }
@@ -80,7 +81,7 @@ const Plans = () => {
                   <li key={idx}>• {f}</li>
                 ))}
               </ul>
-              <button onClick={()=>handlePlan(plan.value, plan.price)} className={`mt-auto w-full py-2 rounded ${plan.btn} font-semibold`}>
+              <button onClick={()=>handlePlan(plan.value, plan.price, plan.duration)} className={`mt-auto w-full py-2 rounded ${plan.btn} font-semibold`}>
                 {plan.buttonText}
               </button>
               <p className="text-xs mt-2 opacity-70">{plan.note} <a href="#" className="underline">Terms apply</a>.</p>
