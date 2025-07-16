@@ -108,7 +108,7 @@ const AllArticles = () => {
                                     )}
                                 </td>
                                 <td>{article.publisher}</td>
-                                <td className="space-x-1">
+                                <td className="space-x-1 space-y-2">
                                     {article.status === "pending" && (
                                         <>
                                             <button onClick={() => approveArticle(article._id)} className="btn btn-xs btn-success">Approve</button>

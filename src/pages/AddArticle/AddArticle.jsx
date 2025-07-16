@@ -18,7 +18,11 @@ const tagOptions = [
 const AddArticle = () => {
     const {axiosSecure} = useAxiosSecure();
     const {user}= use(AuthContext)
-    const { register, handleSubmit, control, reset } = useForm();
+    const { register, handleSubmit, control, reset } = useForm({
+      defaultValues: {
+        tags: []
+      }
+    });
 
   // Fetch publishers using TanStack Query + axiosSecure
   const { data: publishers = [], isLoading, isError } = useQuery({

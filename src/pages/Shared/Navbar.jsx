@@ -8,7 +8,10 @@ import useUserRole from '../../hooks/useUserRole';
 const Navbar = () => {
 
   const { user, logOut } = use(AuthContext)
-  const { role } = useUserRole()
+  const { role, isPremium, refetch } = useUserRole()
+  refetch()
+  console.log (isPremium)
+
 
 
   const navigate = useNavigate()
@@ -35,7 +38,10 @@ const Navbar = () => {
         role === "admin" && <li><NavLink to="/dashboard">Dashboard</NavLink></li>
       }
       <li><NavLink to="my-articles">My Articles</NavLink></li>
-      <li><NavLink to="premium-articles">Premium Articles</NavLink></li>
+      {
+        isPremium && <li><NavLink to="premium-articles">Premium Articles</NavLink></li>
+      }
+      
 
     </>
   )

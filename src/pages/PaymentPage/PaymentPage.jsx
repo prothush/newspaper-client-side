@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { AuthContext } from "../../Contexts/AuthContext/AuthProvider";
+import useUserRole from "../../hooks/useUserRole";
 
 const PaymentPage = () => {
   const {axiosSecure} = useAxiosSecure();
@@ -13,6 +14,7 @@ const PaymentPage = () => {
   const navigate = useNavigate();
   const plan = JSON.parse(localStorage.getItem("subscriptionPlan"));
   const [clientSecret, setClientSecret] = useState("");
+  const {refetch}=useUserRole()
 
   useEffect(() => {
     if (plan?.price) {
@@ -47,6 +49,7 @@ const PaymentPage = () => {
 
       toast.success("Subscription successful!");
       navigate("/premium-articles");
+      refetch()
     }
   };
 

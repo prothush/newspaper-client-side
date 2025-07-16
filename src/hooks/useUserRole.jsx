@@ -7,7 +7,7 @@ const useUserRole = () => {
   const { user, loading } = use(AuthContext);
   const {axiosSecure} = useAxiosSecure();
 
-  const { data = {}, isLoading: roleLoading } = useQuery({
+  const { data = {}, isLoading: roleLoading, refetch} = useQuery({
     enabled: !!user?.email && !loading,
     queryKey: ["userRole", user?.email],
     queryFn: async () => {
@@ -30,6 +30,7 @@ const useUserRole = () => {
     role: data.role || "user",
     isPremium: data.isPremium || false,
     roleLoading,
+    refetch
   };
 };
 

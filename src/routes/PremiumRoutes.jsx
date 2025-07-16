@@ -1,0 +1,22 @@
+import { Navigate, useLocation } from "react-router";
+import { use } from "react";
+import { AuthContext } from "../Contexts/AuthContext/AuthProvider";
+import useUserRole from "../hooks/useUserRole";
+import Spinner from "../components/Spinner";
+
+const PremiumRoutes = ({ children }) => {
+  const { user, loading } = use(AuthContext);
+  const { isPremium, roleLoading } = useUserRole(); // assumes this includes premiumTaken
+  const location = useLocation();
+
+  if (loading || roleLoading) return <Spinner />;
+
+
+  if (!user || !isPremium) {
+    return <Navigate to="/subscription" state={{ from: location }} />;
+  }
+
+  return children;
+};
+
+export default PremiumRoutes;

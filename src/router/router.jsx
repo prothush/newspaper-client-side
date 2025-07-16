@@ -22,6 +22,7 @@ import PremiumArticles from "../pages/PremiumArticles/PremiumArticles";
 import Subscription from "../pages/Subscription/Subscription";
 import PaymentPage from "../pages/PaymentPage/PaymentPage";
 import MyProfile from "../pages/MyProfile/MyProfile";
+import PremiumRoutes from "../routes/PremiumRoutes";
 
 export const router = createBrowserRouter([
   {
@@ -58,7 +59,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "premium-articles",
-        element: <PrivateRoute><PremiumArticles></PremiumArticles></PrivateRoute>
+        element: <PrivateRoute><PremiumRoutes><PremiumArticles></PremiumArticles></PremiumRoutes></PrivateRoute>
       },
       {
         path: "subscription",

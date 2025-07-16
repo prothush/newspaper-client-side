@@ -4,6 +4,7 @@ import { useForm, Controller } from "react-hook-form";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { toast } from "react-toastify";
 import Select from "react-select";
+import Spinner from "../../components/Spinner";
 
 const tagOptions = [
   { value: 'Politics', label: 'Politics' },
@@ -26,7 +27,7 @@ const UpdateArticle = () => {
     },
   });
 
-  const { register, handleSubmit, control, reset } = useForm();
+  const { register, handleSubmit, control } = useForm();
 
   const onSubmit = async (data) => {
     const updateData = {

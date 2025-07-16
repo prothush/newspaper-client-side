@@ -29,8 +29,7 @@ const MyProfile = () => {
 
     useEffect(() => {
         if (userData) {
-            setValue("name", userData.name || "");
-            setValue("photo", userData.profile_pic || "");
+            setValue("name", userData.name || "")
         }
     }, [userData, setValue]);
 
@@ -108,12 +107,6 @@ const MyProfile = () => {
                     {userData?.profile_pic && (
                         <img src={userData.profile_pic} alt="profile" className="w-20 h-20 rounded-full mb-2" />
                     )}
-                    <input
-                        {...register("photo")}
-                        type="url"
-                        placeholder="Or paste photo URL"
-                        className="input input-bordered w-full"
-                    />
                 </div>
 
                 {/* Image File Upload */}

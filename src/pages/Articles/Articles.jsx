@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { AuthContext } from "../../Contexts/AuthContext/AuthProvider";
+import useUserRole from "../../hooks/useUserRole";
 
 
 const Articles = () => {
@@ -11,6 +12,7 @@ const Articles = () => {
   const [search, setSearch] = useState("");
   const [publisher, setPublisher] = useState("");
   const [tag, setTag] = useState("");
+  const {isPremium}= useUserRole()
 
   // Load publishers and tags for filters
   const { data: publishers = [] } = useQuery({
@@ -84,7 +86,7 @@ const Articles = () => {
 
               <div className="mt-2">
                 {article.isPremium ? (
-                  subscription ? (
+                  isPremium ? (
                     <Link to={`/articles/${article._id}`} className="btn btn-sm btn-warning">Details (Premium)</Link>
                   ) : (
                     <button className="btn btn-sm btn-disabled">Premium - Subscribe</button>

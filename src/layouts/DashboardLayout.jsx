@@ -1,84 +1,81 @@
 import React, { useState } from 'react';
-import { NavLink, Outlet } from 'react-router';
-import { FaBars, FaUser, FaNewspaper, FaPlusCircle, FaTimes } from "react-icons/fa";
+import { Link, NavLink, Outlet } from 'react-router';
+import { FaBars, FaUser, FaNewspaper, FaPlusCircle } from 'react-icons/fa';
 
 const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const toggleSidebar = () => {
-    setSidebarOpen(!sidebarOpen);
-  };
-
-  const closeSidebar = () => {
-    setSidebarOpen(false);
-  };
-
   return (
-    <div className="flex min-h-screen">
-      {/* Sidebar Overlay for Mobile */}
-      <div
-        className={`fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden transition-opacity duration-300 ${sidebarOpen ? 'block' : 'hidden'}`}
-        onClick={closeSidebar}
-      ></div>
-
+    <div className="flex h-screen bg-base-100 overflow-hidden">
       {/* Sidebar */}
-      <div
-        className={`fixed top-0 left-0 h-full w-64 bg-base-200 p-4 shadow-lg z-50 transform transition-transform duration-300 ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } md:translate-x-0 md:static md:block`}
-      >
-        <div className="flex justify-between items-center mb-6 md:hidden">
-          <h2 className="text-xl font-bold">📰 Admin Panel</h2>
-          <button onClick={toggleSidebar} className="text-lg">
-            <FaTimes />
+      <aside className={`fixed md:relative z-40 w-64 h-full bg-base-200 shadow-lg transition-transform transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`}>
+        <div className="flex items-center justify-between px-4 py-4 border-b border-gray-300 md:hidden">
+          <h2 className="text-xl font-bold">📰 Admin</h2>
+          <button onClick={() => setSidebarOpen(false)} className="text-xl">
+            ✖
           </button>
         </div>
 
-        <NavLink to="/" onClick={closeSidebar}>
-          <h2 className="text-xl font-bold mb-6 hidden md:block">📰 Admin Panel</h2>
-        </NavLink>
+        <div className="p-4 hidden md:block">
+          <Link to="/" className="text-2xl font-bold text-center mb-6">📰 Admin Panel</Link>
+        </div>
 
-        <ul className="space-y-2">
-          <li>
-            <NavLink
-              to="/dashboard/all-users"
-              className={({ isActive }) => isActive ? "btn btn-sm btn-primary w-full" : "btn btn-sm btn-ghost w-full"}
-              onClick={closeSidebar}
-            >
-              <FaUser className="mr-2" /> All Users
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/dashboard/all-articles"
-              className={({ isActive }) => isActive ? "btn btn-sm btn-primary w-full" : "btn btn-sm btn-ghost w-full"}
-              onClick={closeSidebar}
-            >
-              <FaNewspaper className="mr-2" /> All Articles
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/dashboard/add-publisher"
-              className={({ isActive }) => isActive ? "btn btn-sm btn-primary w-full" : "btn btn-sm btn-ghost w-full"}
-              onClick={closeSidebar}
-            >
-              <FaPlusCircle className="mr-2" /> Add Publisher
-            </NavLink>
-          </li>
-        </ul>
-      </div>
+        <nav className="px-4 space-y-2 mt-4">
+          <NavLink
+            to="/dashboard/all-users"
+            className={({ isActive }) =>
+              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${
+                isActive ? 'bg-primary text-white' : 'text-base-content'
+              }`
+            }
+            onClick={() => setSidebarOpen(false)}
+          >
+            <FaUser /> All Users
+          </NavLink>
+          <NavLink
+            to="/dashboard/all-articles"
+            className={({ isActive }) =>
+              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${
+                isActive ? 'bg-primary text-white' : 'text-base-content'
+              }`
+            }
+            onClick={() => setSidebarOpen(false)}
+          >
+            <FaNewspaper /> All Articles
+          </NavLink>
+          <NavLink
+            to="/dashboard/add-publisher"
+            className={({ isActive }) =>
+              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${
+                isActive ? 'bg-primary text-white' : 'text-base-content'
+              }`
+            }
+            onClick={() => setSidebarOpen(false)}
+          >
+            <FaPlusCircle /> Add Publisher
+          </NavLink>
+        </nav>
+      </aside>
 
-      {/* Main Content Area */}
-      <div className="flex-1 p-4 bg-base-100 ml-0 md:ml-64 transition-all duration-300">
-        {/* Topbar */}
-        <div className="md:hidden mb-4">
-          <button onClick={toggleSidebar} className="btn btn-sm btn-outline">
+      {/* Mobile Overlay */}
+      <div
+        onClick={() => setSidebarOpen(false)}
+        className={`fixed inset-0 z-30 bg-black bg-opacity-40 md:hidden transition-opacity duration-300 ${sidebarOpen ? 'block' : 'hidden'}`}
+      ></div>
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col">
+        {/* Mobile Topbar */}
+        <div className="md:hidden p-4 shadow bg-base-200 flex items-center justify-between">
+          <button onClick={() => setSidebarOpen(true)} className="btn btn-sm btn-outline">
             <FaBars className="mr-2" /> Menu
           </button>
         </div>
 
-        <Outlet />
+        {/* Page Content */}
+        <main className="flex-1 overflow-y-auto p-4">
+          <Outlet />
+        </main>
       </div>
     </div>
   );

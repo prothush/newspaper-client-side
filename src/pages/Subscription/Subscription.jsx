@@ -24,7 +24,7 @@ const Subscription = () => {
   };
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
+    <div className="p-6 max-w-4xl mx-auto min-h-screen my-10">
       {/* Banner */}
       <div className="bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 rounded-lg p-6 text-center shadow-lg mb-8">
         <h2 className="text-3xl font-bold mb-2">Subscribe to Premium</h2>
