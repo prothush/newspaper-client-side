@@ -2,11 +2,14 @@ import { useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import Spinner from "../../components/Spinner";
+import { useEffect, useRef } from "react";
 
 
 const ArticleDetails = () => {
     const { id } = useParams();
     const { axiosSecure } = useAxiosSecure();
+
+    const hasViewed= useRef(false)
 
     const { data: article, isLoading } = useQuery({
         queryKey: ["article", id],
@@ -15,6 +18,14 @@ const ArticleDetails = () => {
             return res.data;
         },
     });
+
+    useEffect(()=>{
+        if(id && !hasViewed.current){
+            axiosSecure.patch(`/articles/views/${id}`)
+            hasViewed.current= true
+            
+        }
+    },[axiosSecure, id])
 
     if (isLoading) {
         return <div className="flex items-center justify-center h-screen">
