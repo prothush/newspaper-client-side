@@ -31,7 +31,7 @@ const TrendingArticles = () => {
 
   return (
     <div className="my-10 max-w-5xl mx-auto">
-      <h2 className="text-3xl font-bold mb-4">🔥 Trending Articles</h2>
+      <h2 className="text-3xl font-bold mb-4">Trending Articles</h2>
       <Slider {...settings}>
         {articles.map((article) => (
           <div key={article._id} className="p-4">
