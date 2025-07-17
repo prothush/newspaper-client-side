@@ -10,7 +10,7 @@ const Navbar = () => {
   const { user, logOut } = use(AuthContext)
   const { role, isPremium, refetch } = useUserRole()
   refetch()
-  console.log (isPremium)
+  console.log (role, isPremium)
 
 
 

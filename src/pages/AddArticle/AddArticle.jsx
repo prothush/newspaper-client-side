@@ -16,13 +16,13 @@ const tagOptions = [
 ];
 
 const AddArticle = () => {
-    const {axiosSecure} = useAxiosSecure();
-    const {user}= use(AuthContext)
-    const { register, handleSubmit, control, reset } = useForm({
-      defaultValues: {
-        tags: []
-      }
-    });
+  const { axiosSecure } = useAxiosSecure();
+  const { user } = use(AuthContext)
+  const { register, handleSubmit, control, reset } = useForm({
+    defaultValues: {
+      tags: []
+    }
+  });
 
   // Fetch publishers using TanStack Query + axiosSecure
   const { data: publishers = [], isLoading, isError } = useQuery({
@@ -59,12 +59,21 @@ const AddArticle = () => {
 
 
       // Submit article
-      await axiosSecure.post('/articles', articleData);
+      const res = await axiosSecure.post('/articles', articleData);
+      if (res.status === 201) {
+        Swal.fire('Success', 'Article submitted for review.', 'success');
+        reset();
+      }
+
       Swal.fire('Success', 'Article submitted for review.', 'success');
       reset();
 
     } catch (error) {
-      Swal.fire('Error', 'Something went wrong!', 'error');
+      if (error.response?.status === 403) {
+        Swal.fire('Not Allowed', error.response.data?.error || 'You cannot post more than one article.', 'warning');
+      } else {
+        Swal.fire('Error', 'Something went wrong!', 'error');
+      }
     }
   };
 
