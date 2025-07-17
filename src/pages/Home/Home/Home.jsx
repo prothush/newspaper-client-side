@@ -35,8 +35,6 @@ const Home = () => {
             <Testimonials></Testimonials>
 
             <div>
-                {/* Your homepage content */}
-                <h1 className="text-3xl font-bold text-center mt-10">Welcome to News Portal</h1>
 
                 {showModal && (
                     <div

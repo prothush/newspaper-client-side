@@ -23,11 +23,13 @@ import Subscription from "../pages/Subscription/Subscription";
 import PaymentPage from "../pages/PaymentPage/PaymentPage";
 import MyProfile from "../pages/MyProfile/MyProfile";
 import PremiumRoutes from "../routes/PremiumRoutes";
+import Error from "../components/Error";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
+    errorElement: <Error></Error>,
     children: [
       {
         index: true,
