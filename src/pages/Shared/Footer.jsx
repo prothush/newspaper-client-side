@@ -1,12 +1,45 @@
-import React from "react";
+import React, { use } from "react";
 import { NavLink } from "react-router";
+import { AuthContext } from "../../Contexts/AuthContext/AuthProvider";
+import useUserRole from "../../hooks/useUserRole";
 
 
 const Footer = () => {
+
+  const { user } = use(AuthContext)
+  const { role, isPremium } = useUserRole()
+
+
+
+  const links = (
+    <>
+      <li><NavLink>Home</NavLink></li>
+      <li><NavLink to="/articles">All Articles</NavLink></li>
+      {
+        user && <>
+          <li><NavLink to="/addArticle">Add Articles</NavLink></li>
+          <li><NavLink to="/subscription">Subscription</NavLink></li>
+          {
+            role === "admin" && <li><NavLink to="/dashboard">Dashboard</NavLink></li>
+          }
+          <li><NavLink to="my-articles">My Articles</NavLink></li>
+          {
+            isPremium && <li><NavLink to="premium-articles">Premium Articles</NavLink></li>
+          }
+        </>
+      }
+
+
+
+    </>
+  )
+
+
+
   return (
     <footer className="bg-black px-6 py-10 text-white">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-        
+
         {/* Site Info */}
         <div>
           <h2 className="text-2xl font-bold text-primary">The National Times</h2>
@@ -20,12 +53,7 @@ const Footer = () => {
         <div>
           <h3 className="footer-title">Navigation</h3>
           <ul className="mt-2 space-y-1">
-            <li><NavLink to="/" className="link link-hover">Home</NavLink></li>
-            <li><NavLink to="/add-articles" className="link link-hover">Add Articles</NavLink></li>
-            <li><NavLink to="/all-articles" className="link link-hover">All Articles</NavLink></li>
-            <li><NavLink to="/subscription" className="link link-hover">Subscription</NavLink></li>
-            <li><NavLink to="/my-articles" className="link link-hover">My Articles</NavLink></li>
-            <li><NavLink to="/premium-articles" className="link link-hover">Premium Articles</NavLink></li>
+            {links}
           </ul>
         </div>
 

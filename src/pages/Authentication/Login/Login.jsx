@@ -5,6 +5,7 @@ import { AuthContext } from "../../../Contexts/AuthContext/AuthProvider";
 import { use } from "react";
 import { toast } from "react-toastify";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
+import axios from "axios";
 
 const Login = () => {
     const { signIn, signInGoogle } = use(AuthContext);
@@ -18,6 +19,11 @@ const Login = () => {
 
         await signIn(data.email, data.password)
             .then(res => {
+                axios.post("http://localhost:3000/jwt", { email: data.email })
+                    .then(res => {
+                        console.log(res.data)
+                        localStorage.setItem("token", res.data)
+                    })
                 toast.success("Login successful!");
                 navigate(from);
             })
@@ -42,6 +48,12 @@ const Login = () => {
                 }
 
                 const res = await axiosSecure.post("/users", userInfo)
+                axios.post("http://localhost:3000/jwt", { email: userInfo.email })
+                    .then(res => {
+                        console.log(res.data)
+                        localStorage.setItem("token", res.data)
+                    })
+
 
                 toast.success("Login successful with google sign!")
                 navigate(from);

@@ -66,9 +66,9 @@ const Plans = () => {
   }
 
   return (
-    <section className="bg-black py-12 text-white my-10">
+    <section className="py-5 text-white my-10 border border-slate-300 rounded-lg">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12">Choose Your Premium Plan</h2>
+        <h2 className="text-4xl font-bold text-black text-center mb-12">Choose Your Premium Plan</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {plans.map((plan, i) => (
             <div key={i} className={`rounded-lg border-2 ${plan.color} p-6 shadow-xl flex flex-col`}>

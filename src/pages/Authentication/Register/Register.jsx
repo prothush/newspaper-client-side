@@ -12,8 +12,8 @@ const Register = () => {
   const { axiosSecure } = useAxiosSecure()
   const { register, handleSubmit, formState: { errors } } = useForm();
   const navigate = useNavigate();
-  
-  
+
+
 
   const onSubmit = async (data) => {
 
@@ -24,8 +24,8 @@ const Register = () => {
     const res = await axios.post(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_Image_Key}`, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
-    
-    const imageURL= res.data.data.url;
+
+    const imageURL = res.data.data.url;
 
 
 
@@ -44,21 +44,28 @@ const Register = () => {
           last_login_at: new Date().toISOString()
         }
         const res = axiosSecure.post(`/users`, userInfo)
+
+        axios.post("http://localhost:3000/jwt", { email: userInfo.email })
+          .then(res => {
+            console.log(res.data)
+            localStorage.setItem("token", res.data)
+          })
+
         toast.success("Registration successful!");
         navigate("/");
-        
-        const userData={
+
+        const userData = {
           displayName: data.name,
           photoURL: imageURL
         }
 
         updateUserProfile(userData)
-        .then(()=>{
-          
-        })
-        .catch(error=>{
+          .then(() => {
 
-        })
+          })
+          .catch(error => {
+
+          })
 
 
 

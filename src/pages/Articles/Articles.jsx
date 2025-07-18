@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { AuthContext } from "../../Contexts/AuthContext/AuthProvider";
 import useUserRole from "../../hooks/useUserRole";
+import Spinner from "../../components/Spinner";
 
 
 const Articles = () => {
@@ -101,7 +102,9 @@ const Articles = () => {
         ))}
       </div>
 
-      {isLoading && <p>Loading articles...</p>}
+      {isLoading && <div className="flex items-center justify-center h-screen">
+              <Spinner type="spinner" size="lg" color="primary" />
+            </div>}
     </div>
   );
 };

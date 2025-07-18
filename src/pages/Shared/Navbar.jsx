@@ -10,8 +10,6 @@ const Navbar = () => {
   const { user, logOut } = use(AuthContext)
   const { role, isPremium, refetch } = useUserRole()
   refetch()
-  console.log(role, isPremium)
-
 
 
   const navigate = useNavigate()
@@ -19,6 +17,7 @@ const Navbar = () => {
   const handleLogout = () => {
     logOut()
       .then(() => {
+        localStorage.removeItem("token")
         toast.success("User logged out!");
         navigate("/login")
       })

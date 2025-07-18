@@ -5,6 +5,7 @@ import Swal from 'sweetalert2';
 import { useQuery } from '@tanstack/react-query';
 import useAxiosSecure from '../../hooks/useAxiosSecure';
 import { AuthContext } from '../../Contexts/AuthContext/AuthProvider';
+import axios from 'axios';
 
 
 const tagOptions = [
@@ -39,7 +40,7 @@ const AddArticle = () => {
       formData.append('image', data.image[0]);
 
       // Upload image using secure axios
-      const imgRes = await axiosSecure.post(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_Image_Key}`, formData, {
+      const imgRes = await axios.post(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_Image_Key}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
       const imageUrl = imgRes.data.data.url;

@@ -50,7 +50,7 @@ const TrendingArticles = () => {
           <p className="text-sm text-gray-500 mt-1">{article.publisher}</p>
           <div className="card-actions justify-end mt-4">
             <Link
-              to={`/article/${article._id}`}
+              to={`/articles/${article._id}`}
               className="btn btn-primary text-sm"
             >
               Read More
