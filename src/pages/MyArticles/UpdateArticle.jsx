@@ -37,7 +37,7 @@ const UpdateArticle = () => {
     };
 
     const res = await axiosSecure.patch(`/articles/${id}`, updateData);
-    console.log(res.data)
+  
     if (res.data.modifiedCount > 0) {
       Swal.fire({
         title: "Article updated!",

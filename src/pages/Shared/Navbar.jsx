@@ -1,5 +1,5 @@
 import React, { use } from 'react';
-import { NavLink, useNavigate } from 'react-router';
+import { Link, NavLink, useNavigate } from 'react-router';
 import { AuthContext } from '../../Contexts/AuthContext/AuthProvider';
 import { toast } from 'react-toastify';
 import useUserRole from '../../hooks/useUserRole';
@@ -63,7 +63,7 @@ const Navbar = () => {
             {links}
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl">The National Times</a>
+        <Link to="/" className="btn btn-ghost text-xl">The National Times</Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">

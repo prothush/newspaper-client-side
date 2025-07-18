@@ -33,7 +33,7 @@ const Register = () => {
 
 
     await createUser(data.email, data.password)
-      .then(result => {
+      .then((result) => {
 
         const userInfo = {
           name: data.name,
@@ -47,7 +47,7 @@ const Register = () => {
 
         axios.post("http://localhost:3000/jwt", { email: userInfo.email })
           .then(res => {
-            console.log(res.data)
+            
             localStorage.setItem("token", res.data)
           })
 

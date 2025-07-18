@@ -21,7 +21,7 @@ const Login = () => {
             .then(res => {
                 axios.post("http://localhost:3000/jwt", { email: data.email })
                     .then(res => {
-                        console.log(res.data)
+                        
                         localStorage.setItem("token", res.data)
                     })
                 toast.success("Login successful!");
@@ -50,7 +50,7 @@ const Login = () => {
                 const res = await axiosSecure.post("/users", userInfo)
                 axios.post("http://localhost:3000/jwt", { email: userInfo.email })
                     .then(res => {
-                        console.log(res.data)
+                        
                         localStorage.setItem("token", res.data)
                     })
 

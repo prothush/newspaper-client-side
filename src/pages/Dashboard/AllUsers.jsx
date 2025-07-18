@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import Spinner from "../../components/Spinner";
+import { AuthContext } from "../../Contexts/AuthContext/AuthProvider";
 
 const AllUsers = () => {
+  const {loading, user}= use(AuthContext)
   const { axiosSecure } = useAxiosSecure();
   const queryClient = useQueryClient();
 
@@ -13,6 +15,7 @@ const AllUsers = () => {
 
   const { data, isLoading } = useQuery({
     queryKey: ["users", page],
+    enabled: !loading && !!user,
     queryFn: async () => {
       const res = await axiosSecure.get(`/users?page=${page}&limit=${limit}`);
       return res.data;

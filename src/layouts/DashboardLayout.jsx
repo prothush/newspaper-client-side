@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { FaBars, FaUser, FaNewspaper, FaPlusCircle } from 'react-icons/fa';
 import { FcStatistics } from "react-icons/fc";
+import { IoMdExit } from "react-icons/io";
 
 const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -11,6 +12,7 @@ const DashboardLayout = () => {
   const isDashboardRoute = location.pathname === '/dashboard';
 
   return (
+
     <div className="flex h-screen bg-base-100 overflow-hidden">
       {/* Sidebar */}
       <aside className={`fixed md:relative z-40 w-64 h-full bg-base-200 shadow-lg transition-transform transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`}>
@@ -22,51 +24,54 @@ const DashboardLayout = () => {
         </div>
 
         <div className="p-4 hidden md:block">
-          <Link to="/" className="text-2xl font-bold text-center mb-6">📰 Admin Panel</Link>
+          <Link to="/dashboard" className="text-2xl font-bold text-center mb-6">📰 Admin Panel</Link>
         </div>
 
         <nav className="px-4 space-y-2 mt-4">
+            <NavLink
+              to="/dashboard"
+              className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${isDashboardRoute ? 'bg-primary text-white' : 'text-base-content'
+                }`}
+              onClick={() => setSidebarOpen(false)}
+            >
+              <FcStatistics /> Overview
+            </NavLink>
 
-          <NavLink
-            to="/dashboard"
-            className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${
-              isDashboardRoute ? 'bg-primary text-white' : 'text-base-content'
-            }`}
-            onClick={() => setSidebarOpen(false)}
-          >
-            <FcStatistics /> Overview
-          </NavLink>
+            <NavLink
+              to="/dashboard/all-users"
+              className={({ isActive }) =>
+                `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${isActive ? 'bg-primary text-white' : 'text-base-content'
+                }`
+              }
+              onClick={() => setSidebarOpen(false)}
+            >
+              <FaUser /> All Users
+            </NavLink>
+            <NavLink
+              to="/dashboard/all-articles"
+              className={({ isActive }) =>
+                `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${isActive ? 'bg-primary text-white' : 'text-base-content'
+                }`
+              }
+              onClick={() => setSidebarOpen(false)}
+            >
+              <FaNewspaper /> All Articles
+            </NavLink>
+            <NavLink
+              to="/dashboard/add-publisher"
+              className={({ isActive }) =>
+                `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${isActive ? 'bg-primary text-white' : 'text-base-content'
+                }`
+              }
+              onClick={() => setSidebarOpen(false)}
+            >
+              <FaPlusCircle /> Add Publisher
+            </NavLink>
+            <NavLink to="/" className={({ isActive }) =>
+                `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${isActive ? 'bg-primary text-white' : 'text-base-content'
+                }`
+              }><IoMdExit />Exit</NavLink>
 
-          <NavLink
-            to="/dashboard/all-users"
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${isActive ? 'bg-primary text-white' : 'text-base-content'
-              }`
-            }
-            onClick={() => setSidebarOpen(false)}
-          >
-            <FaUser /> All Users
-          </NavLink>
-          <NavLink
-            to="/dashboard/all-articles"
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${isActive ? 'bg-primary text-white' : 'text-base-content'
-              }`
-            }
-            onClick={() => setSidebarOpen(false)}
-          >
-            <FaNewspaper /> All Articles
-          </NavLink>
-          <NavLink
-            to="/dashboard/add-publisher"
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${isActive ? 'bg-primary text-white' : 'text-base-content'
-              }`
-            }
-            onClick={() => setSidebarOpen(false)}
-          >
-            <FaPlusCircle /> Add Publisher
-          </NavLink>
         </nav>
       </aside>
 
@@ -91,6 +96,8 @@ const DashboardLayout = () => {
         </main>
       </div>
     </div>
+
+
   );
 };
 

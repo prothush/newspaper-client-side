@@ -6,12 +6,13 @@ import Footer from '../pages/Shared/Footer';
 
 const AuthLayout = () => {
     return (
-        <div>
+        <>
+        <div className='max-w-7xl mx-auto'>
             <Navbar></Navbar>
             <Outlet></Outlet>
-            <Footer></Footer>
-            
         </div>
+            <Footer></Footer>   
+        </>
     );
 };
 
