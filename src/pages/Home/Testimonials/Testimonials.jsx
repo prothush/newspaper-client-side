@@ -20,7 +20,7 @@ const Testimonials = () => {
   ];
 
   return (
-    <section className="py-12 bg-base-200 px-4">
+    <section className="py-12 bg-base-200 px-4 my-10">
       <div className="max-w-5xl mx-auto text-center">
         <h2 className="text-3xl font-bold mb-2 flex items-center justify-center gap-2">
           <FaCommentDots className="text-primary text-3xl" />

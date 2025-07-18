@@ -26,7 +26,7 @@ const Home = () => {
     const handleClose = () => setShowModal(false);
 
     return (
-        <div>
+        <>
             <TrendingArticles></TrendingArticles>
             <AllPublishers></AllPublishers>
             <Statistics></Statistics>
@@ -34,7 +34,7 @@ const Home = () => {
             <WhyChooseUs></WhyChooseUs>
             <Testimonials></Testimonials>
 
-            <div>
+            <div className='hidden'>
 
                 {showModal && (
                     <div
@@ -67,7 +67,7 @@ const Home = () => {
                     </div>
                 )}
             </div>
-        </div>
+        </>
     );
 };
 

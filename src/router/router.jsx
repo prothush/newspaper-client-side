@@ -24,6 +24,8 @@ import PaymentPage from "../pages/PaymentPage/PaymentPage";
 import MyProfile from "../pages/MyProfile/MyProfile";
 import PremiumRoutes from "../routes/PremiumRoutes";
 import Error from "../components/Error";
+import AdminDashboard from "../layouts/AdminDashBoard";
+import DashboardHome from "../pages/Dashboard/DashboardHome";
 
 export const router = createBrowserRouter([
   {
@@ -95,8 +97,12 @@ export const router = createBrowserRouter([
   },
   {
     path: "dashboard",
-    element: <AdminRoute> <DashboardLayout></DashboardLayout> </AdminRoute>,
+    element: <PrivateRoute><AdminRoute><DashboardLayout></DashboardLayout> </AdminRoute></PrivateRoute>,
     children: [
+      {
+        index: true,
+        Component: DashboardHome
+      },
       {
         path: "add-publisher",
         element: <AddPublishers></AddPublishers>
@@ -108,7 +114,7 @@ export const router = createBrowserRouter([
       {
         path: "all-users",
         element: <AllUsers></AllUsers>
-      }
+      },
     ]
   }
 ]);

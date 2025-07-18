@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 import { use, useEffect } from "react";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { AuthContext } from "../../Contexts/AuthContext/AuthProvider";
+import Swal from "sweetalert2";
 
 const MyProfile = () => {
     const { user, updateUserProfile } = use(AuthContext);
@@ -56,17 +57,31 @@ const MyProfile = () => {
             }
 
             updateUserProfile(updatedUserData)
-                
+
 
             const updatedUser = {
                 name: data.name,
                 profile_pic: photoUrl
             };
 
-            await axiosSecure.patch(`/users/${user.email}`, updatedUser);
-            toast.success("Profile updated successfully!");
-            refetch()
             
+            Swal.fire({
+                title: "Do you want to save the changes?",
+                showDenyButton: true,
+                showCancelButton: true,
+                confirmButtonText: "Save",
+                denyButtonText: `Don't save`
+            }).then(async(result) => {
+                /* Read more about isConfirmed, isDenied below */
+                if (result.isConfirmed) {
+                    Swal.fire("Saved!", "", "success");
+                    await axiosSecure.patch(`/users/${user.email}`, updatedUser);
+                } else if (result.isDenied) {
+                    Swal.fire("Changes are not saved", "", "info");
+                }
+            });
+            refetch()
+
 
         } catch (error) {
             toast.error("Update failed: " + error.message);

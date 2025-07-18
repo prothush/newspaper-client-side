@@ -10,7 +10,7 @@ const Navbar = () => {
   const { user, logOut } = use(AuthContext)
   const { role, isPremium, refetch } = useUserRole()
   refetch()
-  console.log (role, isPremium)
+  console.log(role, isPremium)
 
 
 
@@ -31,17 +31,22 @@ const Navbar = () => {
   const links = (
     <>
       <li><NavLink>Home</NavLink></li>
-      <li><NavLink to="/addArticle">Add Articles</NavLink></li>
       <li><NavLink to="/articles">All Articles</NavLink></li>
-      <li><NavLink to="/subscription">Subscription</NavLink></li>
       {
-        role === "admin" && <li><NavLink to="/dashboard">Dashboard</NavLink></li>
+        user && <>
+          <li><NavLink to="/addArticle">Add Articles</NavLink></li>
+          <li><NavLink to="/subscription">Subscription</NavLink></li>
+          {
+            role === "admin" && <li><NavLink to="/dashboard">Dashboard</NavLink></li>
+          }
+          <li><NavLink to="my-articles">My Articles</NavLink></li>
+          {
+            isPremium && <li><NavLink to="premium-articles">Premium Articles</NavLink></li>
+          }
+        </>
       }
-      <li><NavLink to="my-articles">My Articles</NavLink></li>
-      {
-        isPremium && <li><NavLink to="premium-articles">Premium Articles</NavLink></li>
-      }
-      
+
+
 
     </>
   )

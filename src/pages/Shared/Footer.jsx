@@ -4,7 +4,7 @@ import { NavLink } from "react-router";
 
 const Footer = () => {
   return (
-    <footer className="bg-base-200 text-base-content px-6 py-10">
+    <footer className="bg-black px-6 py-10 text-white">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
         
         {/* Site Info */}

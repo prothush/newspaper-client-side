@@ -4,55 +4,56 @@ import { useNavigate } from 'react-router';
 const Plans = () => {
 
     const navigate= useNavigate()
+
   const plans = [
-    {
-      name: "Premium Individual",
-      price: 10,
-      duration: "1 Minutes",
-      value: 1,
-      note: "Free for 1 minutes, then $50.99 per month after.",
-      features: [
-        "1 Premium account",
-        "Cancel anytime",
-        "15 hours/month of listening time from our audiobooks subscriber catalog"
-      ],
-      buttonText: "Try free for 1 Minutes",
-      color: "border-pink-400 bg-pink-100 text-pink-700",
-      btn: "bg-pink-400 text-white hover:bg-pink-500"
-    },
-    {
-      name: "Premium Duo",
-      price: 300,
-      duration: "5 Days",
-      value: 5*24*60,
-      note: "For couples who reside at the same address.",
-      features: [
-        "2 Premium accounts",
-        "Cancel anytime",
-        "15 hours/month of listening time from our audiobooks subscriber catalog (plan manager only)"
-      ],
-      buttonText: "Get Premium Duo",
-      color: "border-yellow-400 bg-yellow-100 text-yellow-700",
-      btn: "bg-yellow-400 text-black hover:bg-yellow-500"
-    },
-    {
-      name: "Premium Family",
-      price: 500,
-      duration: "10 Days",
-      value: 10*24*60,
-      note: "For up to 6 Family members residing at the same address.",
-      features: [
-        "Up to 6 Premium or Kids accounts",
-        "Block explicit music",
-        "Access to Spotify Kids",
-        "Cancel anytime",
-        "15 hours/month of listening time from our audiobooks subscriber catalog (plan manager only)"
-      ],
-      buttonText: "Get Premium Family",
-      color: "border-blue-400 bg-blue-100 text-blue-700",
-      btn: "bg-blue-400 text-white hover:bg-blue-500"
-    }
-  ];
+  {
+    name: "Free Trial",
+    price: 10,
+    duration: "1 Minute",
+    value: 1,
+    note: "Free access for 1 minute to explore premium content.",
+    features: [
+      "Access to 1 premium article",
+      "No commitment",
+      "Preview of exclusive reporting and in-depth stories"
+    ],
+    buttonText: "Try Free for 1 Minute",
+    color: "border-green-400 bg-green-100 text-green-700",
+    btn: "bg-green-400 text-white hover:bg-green-500"
+  },
+  {
+    name: "Individual Premium",
+    price: 300,
+    duration: "5 Days",
+    value: 5 * 24 * 60,
+    note: "$10 for 5 days of unlimited premium access.",
+    features: [
+      "Unlimited access to all premium articles",
+      "No ads",
+      "Daily news brief via email"
+    ],
+    buttonText: "Get 5 Days Access",
+    color: "border-indigo-400 bg-indigo-100 text-indigo-700",
+    btn: "bg-indigo-400 text-white hover:bg-indigo-500"
+  },
+  {
+    name: "Family Plan",
+    price: 500,
+    duration: "10 Days",
+    value: 10 * 24 * 60,
+    note: "For up to 6 family members in the same household.",
+    features: [
+      "Access for up to 6 accounts",
+      "Parental controls for kids’ accounts",
+      "Full access to premium articles, editorials, and archives",
+      "Daily news highlights for each member"
+    ],
+    buttonText: "Get 10 Days for Family",
+    color: "border-orange-400 bg-orange-100 text-orange-700",
+    btn: "bg-orange-400 text-white hover:bg-orange-500"
+  }
+];
+
 
   const handlePlan = (value, price, duration)=>{
         const planData= {
@@ -65,7 +66,7 @@ const Plans = () => {
   }
 
   return (
-    <section className="bg-black py-12 text-white">
+    <section className="bg-black py-12 text-white my-10">
       <div className="max-w-7xl mx-auto px-4">
         <h2 className="text-4xl font-bold text-center mb-12">Choose Your Premium Plan</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -75,7 +76,7 @@ const Plans = () => {
                 <div className="text-xs font-semibold uppercase text-pink-700 mb-2">Free For 1 Month</div>
               )}
               <h3 className="text-xl font-bold mb-1">{plan.name}</h3>
-              <p className="text-2xl font-bold">{plan.price} <span className="text-sm font-medium">{plan.duration}</span></p>
+              <p className="text-2xl font-bold">${plan.price} <span className="text-sm font-medium">{plan.duration}</span></p>
               <ul className="mt-4 space-y-2 text-sm">
                 {plan.features.map((f, idx) => (
                   <li key={idx}>• {f}</li>

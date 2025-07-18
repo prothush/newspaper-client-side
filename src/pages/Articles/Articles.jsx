@@ -62,10 +62,11 @@ const Articles = () => {
           onChange={(e) => setTag(e.target.value)}
         >
           <option value="">All Tags</option>
-          <option value="tech">Tech</option>
-          <option value="sports">Sports</option>
-          <option value="health">Health</option>
-          <option value="business">Business</option>
+          <option value="Politics">Politics</option>
+          <option value="Sports">Sports</option>
+          <option value="Technology">Technology</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Health">Health</option>
         </select>
       </div>
 
@@ -89,7 +90,7 @@ const Articles = () => {
                   isPremium ? (
                     <Link to={`/articles/${article._id}`} className="btn btn-sm btn-warning">Details (Premium)</Link>
                   ) : (
-                    <button className="btn btn-sm btn-disabled">Premium - Subscribe</button>
+                    <button className="btn btn-sm btn-disabled">Details</button>
                   )
                 ) : (
                   <Link to={`/articles/${article._id}`} className="btn btn-sm btn-outline">Details</Link>

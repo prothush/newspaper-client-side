@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { FaBars, FaUser, FaNewspaper, FaPlusCircle } from 'react-icons/fa';
+import { FcStatistics } from "react-icons/fc";
 
 const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const location = useLocation();
+
+  const isDashboardRoute = location.pathname === '/dashboard';
 
   return (
     <div className="flex h-screen bg-base-100 overflow-hidden">
@@ -21,11 +26,21 @@ const DashboardLayout = () => {
         </div>
 
         <nav className="px-4 space-y-2 mt-4">
+
+          <NavLink
+            to="/dashboard"
+            className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${
+              isDashboardRoute ? 'bg-primary text-white' : 'text-base-content'
+            }`}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <FcStatistics /> Overview
+          </NavLink>
+
           <NavLink
             to="/dashboard/all-users"
             className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${
-                isActive ? 'bg-primary text-white' : 'text-base-content'
+              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${isActive ? 'bg-primary text-white' : 'text-base-content'
               }`
             }
             onClick={() => setSidebarOpen(false)}
@@ -35,8 +50,7 @@ const DashboardLayout = () => {
           <NavLink
             to="/dashboard/all-articles"
             className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${
-                isActive ? 'bg-primary text-white' : 'text-base-content'
+              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${isActive ? 'bg-primary text-white' : 'text-base-content'
               }`
             }
             onClick={() => setSidebarOpen(false)}
@@ -46,8 +60,7 @@ const DashboardLayout = () => {
           <NavLink
             to="/dashboard/add-publisher"
             className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${
-                isActive ? 'bg-primary text-white' : 'text-base-content'
+              `flex items-center gap-2 px-4 py-2 rounded-md font-medium transition hover:bg-primary hover:text-white ${isActive ? 'bg-primary text-white' : 'text-base-content'
               }`
             }
             onClick={() => setSidebarOpen(false)}

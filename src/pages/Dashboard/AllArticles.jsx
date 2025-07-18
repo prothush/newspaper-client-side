@@ -27,11 +27,21 @@ const AllArticles = () => {
 
   const approveArticle = async (id) => {
     await axiosSecure.patch(`/articles/approve/${id}`);
+    Swal.fire({
+      title: "Article has been approved!",
+      icon: "success",
+      draggable: true
+    });
     queryClient.invalidateQueries(["admin-articles"]);
   };
 
   const makePremium = async (id) => {
     await axiosSecure.patch(`/articles/premium/${id}`);
+    Swal.fire({
+      title: "Article has been premium!",
+      icon: "success",
+      draggable: true
+    });
     queryClient.invalidateQueries(["admin-articles"]);
   };
 

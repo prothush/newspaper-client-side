@@ -57,7 +57,7 @@ const PaymentPage = () => {
     <div className="h-auto lg:min-h-screen lg:flex flex-col justify-center my-10">
       <div>
         <div className="max-w-lg mx-auto mt-10 p-6 bg-base-200 rounded">
-          <h2 className="text-2xl font-bold mb-4">Pay ৳{plan.price} for {plan.label}</h2>
+          <h2 className="text-2xl font-bold mb-4">Pay ${plan.price} for {plan.label}</h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <CardElement className="p-4 bg-white border rounded" />
             <button className="btn btn-primary w-full" type="submit" disabled={!stripe}>

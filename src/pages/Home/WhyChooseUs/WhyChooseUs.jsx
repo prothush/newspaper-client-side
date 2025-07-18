@@ -2,7 +2,7 @@ import { FaCheckCircle, FaClock, FaUsers, FaShieldAlt } from "react-icons/fa";
 
 const WhyChooseUs = () => {
   return (
-    <section className="bg-base-200 py-16 px-4">
+    <section className="bg-base-200 py-16 px-4 my-10">
       <div className="max-w-6xl mx-auto text-center">
         <h2 className="text-4xl font-bold text-primary mb-4">Why Readers Trust Us</h2>
         <p className="text-base-content text-lg mb-10 max-w-3xl mx-auto">

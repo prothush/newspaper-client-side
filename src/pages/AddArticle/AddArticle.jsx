@@ -54,6 +54,7 @@ const AddArticle = () => {
         description: data.description,
         status: 'pending',
         isPremium: false,
+        views: 0,
         createdAt: new Date().toISOString()
       };
 
