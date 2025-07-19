@@ -45,7 +45,7 @@ const Register = () => {
         }
         const res = axiosSecure.post(`/users`, userInfo)
 
-        axios.post("http://localhost:3000/jwt", { email: userInfo.email })
+        axios.post("https://newspaper-server-side-neon.vercel.app/jwt", { email: userInfo.email })
           .then(res => {
             
             localStorage.setItem("token", res.data)

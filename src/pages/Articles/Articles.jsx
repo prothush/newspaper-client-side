@@ -35,7 +35,7 @@ const Articles = () => {
   });
 
   return (
-    <div className="my-10 p-4 min-h-screen">
+    <div className="my-10 p-4 min-h-screen max-w-7xl mx-auto">
       <h2 className="text-2xl font-bold mb-4">All Approved Articles</h2>
 
       {/* Filters */}

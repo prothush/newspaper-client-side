@@ -3,7 +3,7 @@ import axios from 'axios';
 import { AuthContext } from '../Contexts/AuthContext/AuthProvider';
 
 const axiosSecure = axios.create({
-  baseURL: 'http://localhost:3000',
+  baseURL: 'https://newspaper-server-side-neon.vercel.app',
 });
 
 const useAxiosSecure = () => {

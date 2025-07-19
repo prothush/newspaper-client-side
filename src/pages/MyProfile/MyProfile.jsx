@@ -91,7 +91,7 @@ const MyProfile = () => {
     if (isLoading) return <p className="text-center">Loading profile...</p>;
 
     return (
-        <div className="max-w-2xl mx-auto p-6 bg-base-200 rounded shadow-lg mt-10">
+        <div className="max-w-2xl mx-auto p-6 bg-base-200 rounded shadow-lg my-10">
             <h2 className="text-2xl font-bold mb-4">My Profile</h2>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">

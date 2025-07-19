@@ -1,4 +1,3 @@
-
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
@@ -18,49 +17,67 @@ const TrendingArticles = () => {
     },
   });
 
-
   const settings = {
     dots: true,
     infinite: true,
-    speed: 500,
-    autoplay: true,       
-    autoplaySpeed: 3000,  
+    speed: 700,
+    autoplay: true,
+    autoplaySpeed: 3500,
     slidesToShow: 1,
     slidesToScroll: 1,
+    arrows: false,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: { slidesToShow: 1 },
+      },
+      {
+        breakpoint: 768,
+        settings: { slidesToShow: 1 },
+      },
+      {
+        breakpoint: 480,
+        settings: { slidesToShow: 1 },
+      },
+    ],
   };
 
   return (
-    <div className="my-10 max-w-5xl mx-auto">
-      <h2 className="text-3xl font-bold mb-4">Trending Articles</h2>
-      <Slider {...settings}>
-  {articles.map((article) => (
-    <div key={article._id} className="p-4">
-      <div className="card bg-white shadow-lg rounded overflow-hidden">
-        <figure className="h-48 overflow-hidden">
-          <img
-            src={article.image}
-            alt={article.title}
-            className="w-full h-full object-cover"
-          />
-        </figure>
-        <div className="card-body p-4">
-          <h2 className="card-title text-lg font-semibold text-gray-800 line-clamp-2">
-            {article.title}
-          </h2>
-          <p className="text-sm text-gray-500 mt-1">{article.publisher}</p>
-          <div className="card-actions justify-end mt-4">
-            <Link
-              to={`/articles/${article._id}`}
-              className="btn btn-primary text-sm"
-            >
-              Read More
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  ))}
-</Slider>
+    <div className="px-4 my-10 max-w-7xl mx-auto min-h-[70vh]">
+      <h2 className="text-3xl font-bold mb-6">Trending Articles</h2>
+      {articles.length ? (
+        <Slider {...settings}>
+          {articles.map((article) => (
+            <div key={article._id} className="p-2">
+              <div className="rounded-2xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-[1.02] bg-white dark:bg-gray-900">
+                <figure className="max-h-[300px] overflow-hidden">
+                  <img
+                    src={article.image}
+                    alt={article.title}
+                    className="w-full h-full object-cover"
+                  />
+                </figure>
+                <div className="p-4">
+                  <h3 className="text-xl font-semibold text-gray-800 dark:text-white line-clamp-2">
+                    {article.title}
+                  </h3>
+                  <p className="text-sm text-gray-500 mt-1 mb-4">{article.publisher}</p>
+                  <div className="text-right">
+                    <Link
+                      to={`/articles/${article._id}`}
+                      className="btn btn-sm btn-primary"
+                    >
+                      Read More
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </Slider>
+      ) : (
+        <div className="text-center py-20 text-gray-500">No trending articles found.</div>
+      )}
     </div>
   );
 };

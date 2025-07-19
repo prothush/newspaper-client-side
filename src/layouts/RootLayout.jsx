@@ -6,12 +6,11 @@ import Footer from '../pages/Shared/Footer';
 const RootLayout = () => {
     return (
         <>
-            <div className='max-w-7xl mx-auto'>
+            <div className='bg-base-200'>
                 <Navbar></Navbar>
                 <Outlet></Outlet>
-
+                <Footer></Footer>
             </div>
-            <Footer></Footer>
         </>
 
     );

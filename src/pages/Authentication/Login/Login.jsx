@@ -19,7 +19,7 @@ const Login = () => {
 
         await signIn(data.email, data.password)
             .then(res => {
-                axios.post("http://localhost:3000/jwt", { email: data.email })
+                axios.post("https://newspaper-server-side-neon.vercel.app/jwt", { email: data.email })
                     .then(res => {
                         
                         localStorage.setItem("token", res.data)
@@ -48,7 +48,7 @@ const Login = () => {
                 }
 
                 const res = await axiosSecure.post("/users", userInfo)
-                axios.post("http://localhost:3000/jwt", { email: userInfo.email })
+                axios.post("https://newspaper-server-side-neon.vercel.app/jwt", { email: userInfo.email })
                     .then(res => {
                         
                         localStorage.setItem("token", res.data)

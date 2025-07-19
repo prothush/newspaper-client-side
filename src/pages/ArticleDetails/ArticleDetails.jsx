@@ -34,7 +34,7 @@ const ArticleDetails = () => {
     }
 
     return (
-        <div className="max-w-3xl mx-auto p-4 min-h-screen">
+        <div className="max-w-3xl mx-auto p-10 min-h-screen ">
             <img src={article.image} alt={article.title} className="w-full rounded mb-4" />
             <h1 className="text-3xl font-bold mb-2">{article.title}</h1>
             <p className="text-gray-500 mb-2">Publisher: {article.publisher}</p>

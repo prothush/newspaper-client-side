@@ -14,16 +14,17 @@ const PaymentPage = () => {
   const navigate = useNavigate();
   const plan = JSON.parse(localStorage.getItem("subscriptionPlan"));
   const [clientSecret, setClientSecret] = useState("");
-  const { refetch } = useUserRole()
+  const { refetch } = useUserRole();
 
   useEffect(() => {
     if (plan?.price) {
       axiosSecure.post("/create-payment-intent", { price: plan.price })
         .then(res => {
-          setClientSecret(res.data.clientSecret)
+          setClientSecret(res.data.clientSecret);
         });
     }
   }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -42,29 +43,41 @@ const PaymentPage = () => {
     });
 
     if (paymentIntent.status === "succeeded") {
-      // calculate premiumTaken time
       const premiumTaken = new Date(Date.now() + plan.value * 60 * 1000).toISOString();
-
       await axiosSecure.patch(`/users/premium/${user.email}`, { premiumTaken });
-
       toast.success("Subscription successful!");
       navigate("/premium-articles");
-      refetch()
+      refetch();
     }
   };
 
   return (
-    <div className="h-auto lg:min-h-screen lg:flex flex-col justify-center my-10">
-      <div>
-        <div className="max-w-lg mx-auto mt-10 p-6 bg-base-200 rounded">
-          <h2 className="text-2xl font-bold mb-4">Pay ${plan.price} for {plan.label}</h2>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <CardElement className="p-4 bg-white border rounded" />
-            <button className="btn btn-primary w-full" type="submit" disabled={!stripe}>
-              Pay Now
-            </button>
-          </form>
-        </div>
+    <div className="min-h-screen bg-gradient-to-b from-blue-100 via-purple-100 to-pink-100 py-10">
+      {/* Banner */}
+      <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white py-12 text-center shadow-lg">
+        <h1 className="text-4xl font-bold mb-2">Subscribe to {plan?.label}</h1>
+        <p className="text-lg font-medium">Get access to premium articles and exclusive content</p>
+      </div>
+
+      {/* Payment Card */}
+      <div className="max-w-xl mx-auto my-12 p-8 bg-white rounded-2xl shadow-2xl border border-purple-200">
+        <h2 className="text-2xl font-bold mb-6 text-center text-purple-600">
+          Pay ${plan?.price} for {plan?.label}
+        </h2>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="p-4 border-2 border-dashed border-purple-300 rounded-md bg-gray-50">
+            <CardElement className="text-base p-2" />
+          </div>
+
+          <button
+            className="btn w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600"
+            type="submit"
+            disabled={!stripe}
+          >
+            Pay Now
+          </button>
+        </form>
       </div>
     </div>
   );
