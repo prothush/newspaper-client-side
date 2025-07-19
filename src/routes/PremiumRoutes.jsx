@@ -9,7 +9,9 @@ const PremiumRoutes = ({ children }) => {
   const { isPremium, roleLoading } = useUserRole(); // assumes this includes premiumTaken
   const location = useLocation();
 
-  if (loading || roleLoading) return <Spinner />;
+  if (loading || roleLoading) return <div className="flex items-center justify-center h-screen">
+      <Spinner type="spinner" size="lg" color="primary" />
+    </div>
 
 
   if (!user || !isPremium) {

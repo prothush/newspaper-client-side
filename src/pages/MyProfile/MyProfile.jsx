@@ -5,6 +5,7 @@ import { use, useEffect } from "react";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { AuthContext } from "../../Contexts/AuthContext/AuthProvider";
 import Swal from "sweetalert2";
+import Spinner from "../../components/Spinner";
 
 const MyProfile = () => {
     const { user, updateUserProfile } = use(AuthContext);
@@ -76,11 +77,11 @@ const MyProfile = () => {
                 if (result.isConfirmed) {
                     Swal.fire("Saved!", "", "success");
                     await axiosSecure.patch(`/users/${user.email}`, updatedUser);
+                    refetch()
                 } else if (result.isDenied) {
                     Swal.fire("Changes are not saved", "", "info");
                 }
             });
-            refetch()
 
 
         } catch (error) {
@@ -88,7 +89,11 @@ const MyProfile = () => {
         }
     };
 
-    if (isLoading) return <p className="text-center">Loading profile...</p>;
+    if (isLoading) {
+            return <div className="flex items-center justify-center h-screen">
+                <Spinner type="spinner" size="lg" color="primary" />
+            </div>
+        }
 
     return (
         <div className="max-w-2xl mx-auto p-6 bg-base-200 rounded shadow-lg my-10">
